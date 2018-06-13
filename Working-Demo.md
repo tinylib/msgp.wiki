@@ -103,7 +103,7 @@
 
 8. Run the program
 
-     $ ./main
+      $ ./main
 
 9. You should see
  
