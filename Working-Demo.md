@@ -34,7 +34,7 @@
 
      $ go generate
 
-5.Two more files are generated here, main_ge.go and main_gen_test.go , verify by typing
+5.Two more files are generated here, main_gen.go and main_gen_test.go , verify by typing
 
      $ ls -al
 
