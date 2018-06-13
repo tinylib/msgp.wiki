@@ -30,7 +30,7 @@
      }
 
 
-4.Run the following command:
+4.Run the following command: (this is important as it generates a "template" for your msgp variables defined above)
 
      $ go generate
 
