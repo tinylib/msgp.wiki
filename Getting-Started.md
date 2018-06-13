@@ -9,9 +9,9 @@ $ go get -u -t github.com/tinylib/msgp
 
 ## Serialization Strategy: Tool + Library
 
-**Important Notice : `msgp` has two parts:**
-**1. a tool that generates code, and**
-**2. a library that is used *by* the generated code. **
+### Important Notice : `msgp` has two parts:
+1. a tool that generates code, and
+2. a library that is used *by* the generated code.
 
 ### Golang Understanding Level : Intermediate to Advanced ###
 
