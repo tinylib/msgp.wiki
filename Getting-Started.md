@@ -13,6 +13,8 @@ $ go get -u -t github.com/tinylib/msgp
 1. a tool that generates code, and
 2. a library that is used *by* the generated code.
 
+_It is NOT used in a conventional manner like most packages are._
+
 ### Golang Understanding Level : Intermediate to Advanced ###
 
 The primary difference between `msgp` and other serialization libraries for Go (such as those found in the standard library) is that `msgp` doesn't perform runtime reflection. Instead, the `msgp` tool reads `.go` source files and generates code that binds methods to your existing type declarations.
