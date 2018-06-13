@@ -1,12 +1,13 @@
-1. Make a temporary folder for this demo
+1.Make a temporary folder for this demo
 
-$ mkdir temp
+     $ mkdir temp
  
-2. Download library
+2.Download library
 
-$ go get -u -t github.com/tinylib/msgp
+     $ go get -u -t github.com/tinylib/msgp
 
-3. Open editor and copy/paste and save the code below:
+3.Open editor and copy/paste and save the code below:
+
 
      package main
 
