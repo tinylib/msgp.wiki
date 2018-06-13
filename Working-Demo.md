@@ -1,24 +1,27 @@
 Make a temporary folder for this demo
+
 $ mkdir temp 
 Download
+
 $ go get -u -t github.com/tinylib/msgp
 
-`package main`
 
-`import (`
-    `"fmt"`
-`)`
+> package main
 
-`//go:generate msgp`
+> import (
+>     "fmt"
+> )
 
-`type QryD struct {`
-        `A int8 `
-        `D int8 `
-        `T string `
-        `K string `
-        `V string `
-`}`
+> //go:generate msgp
 
-`func main() {`
-    `fmt.Println("Nothing to see here yet!")`
-`}`
+> type QryD struct {
+>         A int8 
+>         D int8 
+>         T string 
+>         K string 
+>         V string 
+> }
+
+> func main() {
+>     fmt.Println("Nothing to see here yet!")
+> }
