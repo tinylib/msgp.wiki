@@ -38,7 +38,7 @@
 
      $ ls -al
 
-6. Edit main.go by copy pasting these lines:
+6.Edit main.go by copy pasting these lines:
 
 		package main
 
@@ -98,14 +98,15 @@
 		}
 
 
-7. Run the following lines to generate "main" executable: 
+7.Run the following lines to generate "main" executable: 
+
      $ go build main.go main_gen.go
 
-8. Run the program
+8.Run the program
 
       $ ./main
 
-9. You should see
+9.You should see
  
 		{1 9 table key value}
 		1
@@ -115,4 +116,4 @@
 		value
 		Nothing to see here yet!
 
-10. That's it!
+10.That's it!
