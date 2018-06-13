@@ -2,6 +2,9 @@
 
 The fastest way to grok this project is to read the Getting Started guide. Many of the other wiki articles presume you're familiar with what is discussed in this guide.
 
+### [Working Demo](http://github.com/tinylib/msgp/wiki/Working-Demo)
+A practical 3 mins guide to get it up and running Marshal and unMarshal your golang Struct variable.
+
 ### [Intro to the MessagePack type system](http://github.com/tinylib/msgp/wiki/The-MessagePack-Type-System)
 
 This article discusses the MessagePack type system.
