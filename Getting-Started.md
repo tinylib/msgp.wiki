@@ -11,6 +11,7 @@ $ go get -u -t github.com/tinylib/msgp
 
 ### Important Notice : `msgp` has two parts:
 **1. a tool that generates code, and**
+
 **2. a library that is used *by* the generated code. **
 
 ### Golang Understanding Level : Intermediate to Advanced ###
