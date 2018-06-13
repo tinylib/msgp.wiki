@@ -38,7 +38,7 @@
 
      $ ls -al
 
-6.Edit main.go by copy pasting these lines:
+6.Replace all content of main.go by copy pasting these lines:
 
 		package main
 
