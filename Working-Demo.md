@@ -28,3 +28,14 @@
      func main() {
          fmt.Println("Nothing to see here yet!")
      }
+
+
+4.Run the following command:
+
+$ go generate
+
+5.Two files are generated here, main_ge.go and main_gen_test.go , verify by typing
+
+$ ls -al
+
+6. 
