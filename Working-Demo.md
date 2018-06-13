@@ -104,7 +104,8 @@
 8. Run the program
      $ ./main
 
-9. You should see 
+9. You should see
+ 
 		{1 9 table key value}
 		1
 		9
