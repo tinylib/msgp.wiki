@@ -14,7 +14,8 @@ $ go get -u -t github.com/tinylib/msgp
 2. a library that is used *by* the generated code.
 
 _It is NOT used in a conventional manner like most packages are._
-Optimization of msgp is made possible through _**manually pre-defining values of msgp variable**_ and _generating a golang library_ for use in your program.
+
+Optimization of msgp is made possible through _**manually pre-defining values of msgp variable**_ and _**generating a golang library**_ for use in your program.
 
 ### Golang Understanding Level : Intermediate to Advanced ###
 
