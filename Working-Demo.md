@@ -102,6 +102,7 @@
      $ go build main.go main_gen.go
 
 8. Run the program
+
      $ ./main
 
 9. You should see
