@@ -61,16 +61,15 @@
 
 
 		func main() {
-
 			var valuePlaceholder QryD
 
 			v := QryD{A: 1, D: 9, T: "table", K: "key", V: "value"}
 			bts, err := v.MarshalMsg(nil)
 			if err != nil {
-		//              fmt.Println(err) // print err or log error information
+				// fmt.Println(err) // print err or log error information
 			}
-			leftovervalues, err := valuePlaceholder.UnmarshalMsg(bts) //purpose of lefovervalues, pls read doc.
-			//leftovervalues does not hold QryD, it holds the number of slices of QryD
+			leftovervalues, err := valuePlaceholder.UnmarshalMsg(bts) // purpose of lefovervalues, pls read doc.
+			// leftovervalues is empty because bts only contained one object.
 
 			fmt.Println(valuePlaceholder)
 			fmt.Println(valuePlaceholder.A)
@@ -80,21 +79,8 @@
 			fmt.Println(valuePlaceholder.V)
 
 			if err != nil {
-		//              t.Fatal(err)
+				t.Fatal(err)
 			}
-			if len(leftovervalues) > 0 {
-			}else{
-			}
-
-			leftovervalues, err = msgp.Skip(bts)
-			if err != nil {
-		//              t.Fatal(err)
-			}
-			if len(leftovervalues) > 0 {
-		//              t.Errorf("%d bytes leftovervalues left over after Skip(): %q", len(leftovervalues), leftovervalues)
-			}
-
-			fmt.Println("Nothing to see here yet!")
 		}
 
 
