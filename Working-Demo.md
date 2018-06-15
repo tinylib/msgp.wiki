@@ -44,7 +44,6 @@
 
 		import (
 			"fmt"
-			"github.com/tinylib/msgp/msgp"
 
 		)
 
