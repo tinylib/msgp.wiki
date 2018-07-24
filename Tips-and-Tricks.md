@@ -17,6 +17,51 @@ type Data struct {
 
 The `Data` object could reasonably be used as a container for *any* MessagePack object. Later, if you want to de-serialize a concrete object from the raw data, you would simply call `(*msgp.Unmarshaler).UnmarshalMsg([]byte(msgp.Raw))`.
 
+#### Worked Example
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/tinylib/msgp/msgp"
+)
+
+//go:generate msgp
+
+type Foo struct {
+	A       string `msg:"a"`
+	Another string `msg:"b"`
+}
+
+type Data struct {
+	Header uint16   `msg:"header"`
+	Body   msgp.Raw `msg:"body"`
+}
+
+func main() {
+	foo1 := Foo{A: "Hello", Another: "World"}
+	body, _ := foo1.MarshalMsg(nil)
+	fmt.Printf("foo1 is encoded as %x\n", body)
+	data := Data{
+		Header: 1,
+		Body:   body,
+	}
+	dataPacket, _ := data.MarshalMsg(nil)
+	var (
+		readPacket Data
+		readFoo    Foo
+	)
+	_, _ = readPacket.UnmarshalMsg(dataPacket)
+
+	if readPacket.Header == 1 {
+		_, _ = readFoo.UnmarshalMsg([]byte(readPacket.Body))
+		fmt.Println(readFoo)
+	}
+}
+```
+
 ### Serializing Foreign Types
 
 Generating methods for a type defined outside the package in which you are currently working presents some challenges, as Go does not support defining methods for a type outside its originating package. There are, however, some workarounds:
