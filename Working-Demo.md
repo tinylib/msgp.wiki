@@ -68,6 +68,7 @@
 				// fmt.Println(err) // print err or log error information
 			}
 			leftovervalues, err := valuePlaceholder.UnmarshalMsg(bts) // purpose of lefovervalues, pls read doc.
+			fmt.Println(leftovervalues)
 			// leftovervalues is empty because bts only contained one object.
 
 			fmt.Println(valuePlaceholder)
@@ -78,7 +79,7 @@
 			fmt.Println(valuePlaceholder.V)
 
 			if err != nil {
-				t.Fatal(err)
+				fmt.Println("error: %s\n", err)
 			}
 		}
 
@@ -93,6 +94,7 @@
 
 9.You should see
  
+		[]
 		{1 9 table key value}
 		1
 		9
