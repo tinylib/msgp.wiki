@@ -79,7 +79,7 @@
 			fmt.Println(valuePlaceholder.V)
 
 			if err != nil {
-				fmt.Println("error: %s\n", err)
+				fmt.Printf("error: %s\n", err)
 			}
 		}
 
