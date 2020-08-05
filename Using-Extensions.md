@@ -37,7 +37,7 @@ The next step to using an extension with `msgp` is registering the extension wit
 
 ### Generating Code
 
-In order for the code generator to recognize that you want a type to be treated as a `msgp.Extension` instead if its concrete type, you must annotate the field with `"extension"` directly:
+In order for the code generator to recognize that you want a type to be treated as a `msgp.Extension` instead of its concrete type, you must annotate the field with `"extension"` directly:
 ```go
 type Thing struct {
     Num Numbers `msg:"num,extension"`
