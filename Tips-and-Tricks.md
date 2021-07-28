@@ -87,3 +87,11 @@ if err != nil {
 ### Omitempty Support
 
 See [[Zero Values and Omitempty]] for information on how to omit empty (zero value) struct members from the emitted message package output.
+
+### TinyGo Support
+
+As of July 2021, the latest revision now supports compilation under TinyGo.
+
+On microcontrollers, the generated methods `MarshalMsg` and `UnmarshalMsg` are recommended instead of `EncodeMsg`/`DecodeMsg`, because they can operate without buffers or additional allocations.  Likewise the functions from the `msgp` package that operate on byte slices (e.g. `msgp.AppendInt32`, `msgp.ReadInt32Bytes`, etc.) will generally result in faster operation, smaller code size and fewer allocations.
+
+Most `msgp.AppendXxxx` calls will perform no allocation if you provide a sufficiently large buffer.  `ReadXxxxBytes` calls will require allocation if the underlying type does, e.g. `msgp.ReadInt32Bytes` performs no allocation except in case of error, since the value has a fixed size.  But `msgp.ReadStringBytes` will perform an allocation for the resulting string.  In this case, `msgp.ReadStringZC` is available to access the raw bytes without allocation or copy.
