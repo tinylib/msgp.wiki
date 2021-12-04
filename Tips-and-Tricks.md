@@ -86,7 +86,7 @@ if err != nil {
 
 ### Omitempty Support
 
-See [[Zero Values and Omitempty]] for information on how to omit empty (zero value) struct members from the emitted message package output.
+See [[Zero Values; Omitempty and Allownil]] for information on how to omit empty (zero value) struct members from the emitted message package output.
 
 ### TinyGo Support
 
