@@ -2,7 +2,13 @@ NOTE: This document is still being developed. See issue #78. If you have questio
 
 ## Installation
 
-You can download and install `msgp` using the standard `go` toolchain.
+You can download and install `msgp` using the standard `go` toolchain.  For Go 1.17 and later do:
+```
+$ go install github.com/tinylib/msgp@latest
+```
+
+
+Or for earlier Go versions:
 ```
 $ go get -u -t github.com/tinylib/msgp
 ```
