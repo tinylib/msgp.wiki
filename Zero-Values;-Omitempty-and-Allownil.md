@@ -20,6 +20,32 @@ It should be understood there are performance trade-offs when using the omitempt
 
 Decoding is not affected by this option.  Fields omitted from the encode with this option are simply not touched during decode.  Note that this means if you have existing code that re-uses the same struct instance, decoding into it multiple times, you'll need to zero it out (assign `YourStruct{}` to it) before decoding in order to get correct results using omitempty.
 
+# OmitZero
+
+For custom (named) types with your own methods, the `omitzero` struct tag can be used instead of `omitempty` which will cause the code generator to check if a field should be omitted using a call to `IsZero() bool` on your type.  This allows you to customize the exact behavior which should trigger omitting a field.
+
+Example:
+
+```
+type ExampleStruct struct {
+    A CustomType `msg:"a,omitzero"`
+}
+
+type CustomType struct {
+    Valid bool
+    Data string
+}
+
+// IsZero returns true if not Valid, also
+// checks if the receiver is nil, so a nil
+// pointer to this type will also return true.
+func (ct *CustomType) IsZero() bool {
+    return ct == nil || !ct.Valid
+}
+```
+
+NOTE: This featured merged into master branch 27 Oct 2023, you may need to `go install github.com/tinylib/msgp@master` to use it.  Can remove this note once it's in a tagged version.
+
 # Allownil
 
 In Go maps and slices makes a distinction between 0 sized (empty) and nil (none) values.
