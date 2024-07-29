@@ -309,7 +309,7 @@ The implementation of `msgp.Encodable` writes the object to the `msgp.Writer`. S
 foo := Foo{ /* ... */ }
 
 w := msgp.NewWriter(os.Stdout)
-foo.EncoodeMsg(w)
+foo.EncodeMsg(w)
 w.Flush()
 ```
 
