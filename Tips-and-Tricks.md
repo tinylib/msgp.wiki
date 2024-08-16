@@ -4,6 +4,52 @@ Different implementations of MessagePack deal with numbers differently, partly a
 
 `msgp` has a built-in type called `msgp.Number` that can represent a MessagePack `int`, `uint`, `float32`, and `float64`. If you are decoding objects serialized by other libraries into Go objects using `msgp`, you may have to use `msgp.Number` instead of a builtin numeric type.
 
+### Slice/Maps of structs
+
+The easiest way to do direct serialization of base types is to add a separate type, and generate code for that.
+
+If you have an array of `Op` structs, add a type for the array, add the slice type:
+
+```go
+type Ops []Op
+```
+
+Then the generated code can be called to serialize
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/tinylib/msgp/msgp"
+)
+
+//go:generate msgp
+
+type Foo struct {
+	A string `msg:"a"`
+}
+
+type Foos []Foo
+
+func main() {
+	// Marshal
+	foos := []Foo{{A: "Hello"}, {A: "World"}}
+	body, _ := Foos(foos).MarshalMsg(nil)
+	fmt.Printf("foos is encoded as %x\n", body)
+	
+	// Unmarshal
+	var dst Foos
+	_, _ = dst.UnmarshalMsg(body)
+	// Foos can easily be converted back to []Foo if needed.
+	fmt.Println([]Foo(dst))
+}
+```
+A similar approach can be used for maps.
+
+This is not needed when the slice is only serialized as part of another object. 
+
 ### Lazy Serialization
 
 Much like `encoding/json`, `msgp` has a type called `msgp.Raw` that represents serialized MessagePack. Among other things, you can use `msgp.Raw` for containers and polymorphism. Take the following, for example:
