@@ -8,10 +8,10 @@ Different implementations of MessagePack deal with numbers differently, partly a
 
 The easiest way to do direct serialization of base types is to add a separate type, and generate code for that.
 
-If you have an array of `Op` structs, add a type for the array, add the slice type:
+If you have an array of `Foo` structs, add a type for the array, add the slice type:
 
 ```go
-type Ops []Op
+type Foos []Foo
 ```
 
 Then the generated code can be called to serialize
