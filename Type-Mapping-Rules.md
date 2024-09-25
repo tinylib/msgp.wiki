@@ -110,4 +110,4 @@ When using decoding methods that return `interface{}`, the following types will 
 
 ### omitempty
 
-Tagging a field on a struct with `msg:"fieldname,omitempty"` will cause the code generator to emit additional code to check if the field is empty (Go zero value) before writing it.  The behavior of this option generally attempts to emulate that of the [encoding/json](https://golang.org/pkg/encoding/json/) package.  See [[Zero Values and Omitempty]] for more information.
+Tagging a field on a struct with `msg:"fieldname,omitempty"` will cause the code generator to emit additional code to check if the field is empty (Go zero value) before writing it.  The behavior of this option generally attempts to emulate that of the [encoding/json](https://golang.org/pkg/encoding/json/) package.  See [[Zero Values; Omitempty and Allownil]] for more information.
