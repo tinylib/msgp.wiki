@@ -115,6 +115,26 @@ Generating methods for a type defined outside the package in which you are curre
 - You can specify `-file` in your `//go:generate` directive to be a foreign file (located somewhere else in your GOPATH), which will generate methods in the foreign package directly. Distributing such code would probably require maintaining a fork and/or git submodule.
 - You can define an identical `struct` type in your own package, and pointer-cast from the old type to the one defined in your package when you need to serialize. 
 
+The `replace` directive that makes it easier to serialize foreign primitive types. Example with `github.com/google/uuid`:
+
+
+```go
+package main
+
+import "github.com/google/uuid"
+
+//go:generate msgp
+
+//msgp:replace uuid.UUID with:UUID
+type UUID [16]byte
+
+// Or like that
+//msgp:replace uuid.UUID with:[16]byte
+
+type User struct {
+  ID uuid.UUID
+}
+```
 
 ### Errors
 
