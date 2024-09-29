@@ -44,7 +44,6 @@ func (ct *CustomType) IsZero() bool {
 }
 ```
 
-NOTE: This featured merged into master branch 27 Oct 2023, you may need to `go install github.com/tinylib/msgp@master` to use it.  Can remove this note once it's in a tagged version.
 
 # Allownil
 
