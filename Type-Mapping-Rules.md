@@ -30,6 +30,8 @@ Note that all the methods that read `int64` values will never return overflow er
 
 When decoding, it is legal to decode a 32-bit float on the wire as a Go `float64`, but the opposite is illegal. This is to avoid the possibility of losing numerical precision.
 
+Using the //msgp:compactfloats` file directive or `msgp.AppendFloat`/`(*Writer).WriteFloat` will store float64 values as float32, if it can be done so without precision loss.
+
 **Tip: Don't mix-and-match; pick either `float32` or `float64` and use it everywhere.**
 
 ##### Rule 3: Sign Matters
@@ -81,15 +83,27 @@ If you use the [tuple encoding directive](http://github.com/tinylib/msgp/wiki/Pr
 
 Tuple encoding is faster and stricter (and therefore "safer") than map encoding, but comes at the cost of backwards-compatibility.
 
-### Null
+### Null/Nil
 
 In Go, maps and slices can both have `nil` values. However, `msgp` will never decode a map or a slice as a `nil` value, instead encoding them as a zero-length map and a zero-length slice, respectively.
 
-To allow maps and slices to be represented as nil, use the [`allownil` tag](https://github.com/tinylib/msgp/wiki/Zero-Values;-Omitempty-and-Allownil#allownil).
+To allow maps and slices to be represented as nil, use the [`allownil` tag](https://github.com/tinylib/msgp/wiki/Zero-Values;-Omitempty-and-Allownil#allownil). This will allow "clean" roundtrips for Go slices and maps, but may be problematic for other languages to understand.
 
 The only default types that are encoded as MessagePack `null` are pointers and `interface{}`.
 
 Decoding a `null` object into anything yields a [`TypeError`](http://github.com/tinylib/msgp/blob/1bcd4ff66874d3cc11f5a32140b8512695ec977f/msgp/read.go#L97).
+
+### json.Number
+
+Encoding and decoding of `json.Number` is possible, either as struct members or as interface members.
+
+Numbers will be encoded as integer, if possible, otherwise float64 is used. The zero value json.Number will be encoded as 0.
+
+It is possible to encode as string with `//msgp:replace json.Number with:string`.
+
+### time.Duration
+
+Fields of type `time.Duration` is encoded as signed integers.
 
 ### `interface{}`
 
