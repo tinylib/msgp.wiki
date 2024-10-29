@@ -18,7 +18,7 @@ The check for zero/empty is defined as `false`, `0`, `""`, `complex(0,0)`, `nil`
 
 It should be understood there are performance trade-offs when using the omitempty option.  This is because the generated code must check fields to see if they are empty, write the map header with the correct length, and then do a separate pass to write each non-empty field. (Structs with no omitempty fields do not cause this additional code to be emitted.) Feel free run the benchmarks in `_generated/omitempty_test.go` for an example of the speed difference. A 10-15% speed decrease for the case of all fields being not-empty is a reasonable estimate.  For the case of the majority of the fields being empty, it may perform significantly faster since field names and zero-length contents need not be written.
 
-Decoding is not affected by this option.  Fields omitted from the encode with this option are simply not touched during decode.  Note that this means if you have existing code that re-uses the same struct instance, decoding into it multiple times, you'll need to zero it out (assign `YourStruct{}` to it) before decoding in order to get correct results using omitempty.
+Decoding is not affected by this option.  Fields omitted from the encode with this option are simply not touched during decode.  Note that this means if you have existing code that re-uses the same struct instance, decoding into it multiple times, you can use `//msgp:clearomitted` file directive to clear any fields that were omitted.
 
 # OmitZero
 
@@ -44,6 +44,7 @@ func (ct *CustomType) IsZero() bool {
 }
 ```
 
+You can use `//msgp:clearomitted` file directive to clear any fields that were omitted, if you are decoding into structs with previous data.
 
 # Allownil
 
