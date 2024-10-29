@@ -2,9 +2,9 @@
 
      $ mkdir temp
  
-2.Download library
+2.Install the msgp processor
 
-     $ go get -u -t github.com/tinylib/msgp
+     $ go install github.com/tinylib/msgp@latest
 
 3.Open editor and copy/paste and save the code below:
 
