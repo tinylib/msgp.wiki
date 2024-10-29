@@ -85,7 +85,9 @@ Tuple encoding is faster and stricter (and therefore "safer") than map encoding,
 
 In Go, maps and slices can both have `nil` values. However, `msgp` will never decode a map or a slice as a `nil` value, instead encoding them as a zero-length map and a zero-length slice, respectively.
 
-The only types that are encoded as MessagePack `null` are pointers and `interface{}`.
+To allow maps and slices to be represented as nil, use the [`allownil` tag](https://github.com/tinylib/msgp/wiki/Zero-Values;-Omitempty-and-Allownil#allownil).
+
+The only default types that are encoded as MessagePack `null` are pointers and `interface{}`.
 
 Decoding a `null` object into anything yields a [`TypeError`](http://github.com/tinylib/msgp/blob/1bcd4ff66874d3cc11f5a32140b8512695ec977f/msgp/read.go#L97).
 
