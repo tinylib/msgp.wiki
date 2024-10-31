@@ -95,11 +95,11 @@ Decoding a `null` object into anything yields a [`TypeError`](http://github.com/
 
 ### `time.Time`
 
-Timestamps were implemented in this library before an [official extension](https://github.com/msgpack/msgpack/blob/master/spec.md#timestamp-extension-type) was added for timestamps.
+Timestamps were implemented in this library *before* an [official extension](https://github.com/msgpack/msgpack/blob/master/spec.md#timestamp-extension-type) was added for timestamps. Therefore it uses its own extension for this (Extension #5).
 
-From version 1.24 this package supports reading either as input. This will make exchanging data with other platforms easier.
+From version 1.24 this package supports reading either as *input*. This will make exchanging data with other platforms easier.
 
-To write timestamps in the older format, add the file directive `//msgp:newtime` on an empty line to generate output using the `-1` timestamp. 
+To *write* cross-compatible timestamps in the official format, add the file directive `//msgp:newtime` on an empty line to generate output using the `-1` timestamp. 
 
 If you are implementing your own writer, use `(*Writer).WriteTimeExt` or `AppendTimeExt` to add fields in the compatible format.
 
