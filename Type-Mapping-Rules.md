@@ -93,7 +93,17 @@ The only default types that are encoded as MessagePack `null` are pointers and `
 
 Decoding a `null` object into anything yields a [`TypeError`](http://github.com/tinylib/msgp/blob/1bcd4ff66874d3cc11f5a32140b8512695ec977f/msgp/read.go#L97).
 
-### json.Number
+### `time.Time`
+
+Timestamps were implemented in this library before an [official extension](https://github.com/msgpack/msgpack/blob/master/spec.md#timestamp-extension-type) was added for timestamps.
+
+From version 1.24 this package supports reading either as input. This will make exchanging data with other platforms easier.
+
+To write timestamps in the older format, add the file directive `//msgp:newtime` on an empty line to generate output using the `-1` timestamp. 
+
+If you are implementing your own writer, use `(*Writer).WriteTimeExt` or `AppendTimeExt` to add fields in the compatible format.
+
+### `json.Number`
 
 Encoding and decoding of `json.Number` is possible, either as struct members or as interface members.
 
@@ -101,9 +111,11 @@ Numbers will be encoded as integer, if possible, otherwise float64 is used. The 
 
 It is possible to encode as string with `//msgp:replace json.Number with:string`.
 
-### time.Duration
+### `time.Duration`
 
 Fields of type `time.Duration` is encoded as signed integers.
+
+This means that fields encoded as this will come back as a number, representing nanoseconds.
 
 ### `interface{}`
 
