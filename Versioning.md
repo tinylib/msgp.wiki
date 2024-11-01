@@ -19,7 +19,7 @@ Similar to JSON Renaming fields can be a challenge, but it should be handled sim
 
 For simple examples this can be done, by deserializing into a compatible struct while using the new for serializing.
 
-For example, say we would like to change field `X` to `Y`, we can wrap the 
+For example, say we would like to change field `X` to `Y` of this struct...
 
 ```
 type A struct {
