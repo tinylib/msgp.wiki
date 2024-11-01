@@ -43,7 +43,11 @@ type WrapA struct {
 After decoding, we will need to convert X from the wrapper into `A.Y`. This keeps the "A" struct nice and clean.
 
 This does break down if `A` is used in other structs.  
-In such cases the `X *string` will need to be moved to `A`, and users of the struct will need to deal with the fact that the value can be in either.
+In such cases the `X *string` will need to be moved to `A`, 
+and users of the struct will need to deal with the fact that the value can be in either.
+
+Alternatively writing a custom `msgp.Unmarshaler` and `msgp.Decodable` -
+for example by copying and modifying the generated output may be easier.
 
 ## Changing types
 
