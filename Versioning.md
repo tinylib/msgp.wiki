@@ -49,8 +49,10 @@ In such cases the `X *string` will need to be moved to `A`, and users of the str
 
 Similar to JSON there is no easy way to change types without renaming the field.
 
-In cases where it is unavoidable, the best recommendation is to copy the Decoder/Unmarshal implementation and manually handle the change, 
-and bypass the generator for this type.
+Note that some types, like numbers are forward compatible for reading. So changing uint8 -> uint16 always fully compatible with existing content. The only requirement is that the size can only safely go up.
+
+In cases where it is unavoidable to rename the field, the best recommendation is to copy 
+the Decoder/Unmarshal implementation and manually handle the change, and bypass the generator for this type.
 
 For example, if the field `C` has changed from a timestamp to a string, it could look something like this:
 
@@ -79,6 +81,8 @@ For example, if the field `C` has changed from a timestamp to a string, it could
 ...
 ```
 
+If the same type change is happening in multiple places, alternative is implement the same behavior 
+for a separate type that can then be used for these fields, and implement the interfaces needed (`msgp.Unmarshaler`, etc).
+
 So changing types without changing the name is generally tedious.
 
-Note that some types, like numbers are forward compatible for reading. So changing uint8 -> uint16 always fully compatible with existing content. The only requirement is that the size can only safely go up.
