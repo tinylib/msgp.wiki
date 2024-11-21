@@ -6,9 +6,9 @@ much like the `gc` compiler directives.
 
 There are two flavors of directives: global and pass-specific.
 
-### Global Directives
+## Global Directives
 
-##### Ignore
+### Ignore
 ```go
 //msgp:ignore Type1 Type2 Type3
 ```
@@ -36,7 +36,7 @@ instead of
 ```
 For smaller objects, tuple encoding can yield serious performance improvements.
 
-##### Shim
+### Shim
 ```go
 //msgp:shim Enum as:string using:(Enum).String/parseString
 
@@ -83,7 +83,7 @@ func parseString(s string) Enum {
 
 The `shim` directive lets you inline a type-conversion function for a user-defined type in order to have it encode and decode differently than the default for its concrete type. In the example above, we're using the `shim` directive to translate a `const-iota` block into strings for encoding and decoding. Note that the `as:` argument must take a "base" type (a built-in, `[]byte`, `interface{}`, `msgp.Extension` or a type already processed by the code generator.)
 
-#### Replace
+### Replace
 
 the `replace` directive makes it easier to serialize foreign types.
 
@@ -113,7 +113,7 @@ For example `//msgp:replace cpu.TimesStat with:cpuTimesStat` will replace an ext
 local `cpuTimesStat`, which should be a copy of the external struct, that has generated functions.
 
 
-### Pass-Specific Directives
+## Pass-Specific Directives
 
 A pass-specific directive operates on one particular code generation pass. They take the form
 ```go
@@ -128,7 +128,7 @@ The valid pass names are as follows:
  - `size`
  - `test`
 
-##### Ignore
+### Ignore
 
 The `ignore` directive can be applied to a particular combination of pass and type when invoked like:
 ```go
