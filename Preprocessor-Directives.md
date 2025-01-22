@@ -83,6 +83,26 @@ func parseString(s string) Enum {
 
 The `shim` directive lets you inline a type-conversion function for a user-defined type in order to have it encode and decode differently than the default for its concrete type. In the example above, we're using the `shim` directive to translate a `const-iota` block into strings for encoding and decoding. Note that the `as:` argument must take a "base" type (a built-in, `[]byte`, `interface{}`, `msgp.Extension` or a type already processed by the code generator.)
 
+Example shimming an external types to JSON:
+
+```
+//msgp:shim host.InfoStat as:[]byte using:asJSON/parseJSONInto[host.InfoStat]
+//msgp:shim host.TemperatureStat as:[]byte using:asJSON/parseJSONInto[host.TemperatureStat]
+
+func asJSON(v any) []byte {
+	b, _ := json.Marshal(v)
+	return b
+}
+
+func parseJSONInto[T any](b []byte) T {
+	var t T
+	json.Unmarshal(b, &t)
+	return t
+}
+```
+
+Note there is no error checking on shimmed types.
+
 ### Replace
 
 the `replace` directive makes it easier to serialize foreign types.
