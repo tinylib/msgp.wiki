@@ -85,7 +85,7 @@ The `shim` directive lets you inline a type-conversion function for a user-defin
 
 Example shimming an external types to JSON:
 
-```
+```go
 //msgp:shim host.InfoStat as:[]byte using:asJSON/parseJSONInto[host.InfoStat]
 //msgp:shim host.TemperatureStat as:[]byte using:asJSON/parseJSONInto[host.TemperatureStat]
 
