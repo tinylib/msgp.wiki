@@ -158,3 +158,19 @@ The `ignore` directive can be applied to a particular combination of pass and ty
 Methods that are `ignore`d also do not produce test cases. (The code generator is aware of the dependency.)
 
 Ignore can be particularly useful when you don't want the code generator to clobber an existing manually-written implementation of one of the methods.
+
+### Tag
+
+Using the `tag` directive allows reading MessagePack field names from a custom struct tag via the `//msgp:tag {tagname}` directive. If the custom tag isn't present for a field, `msg` and `msgpack` are checked next.
+
+Example:
+```go
+//go:generate msgp
+//msgp:tag json
+
+// Heartbeat - A heartbeat message
+type Heartbeat struct {
+	Service string `json:"service"` // "service" is used for both json and msgp
+	Message string `json:"message"`
+}
+```
