@@ -13,10 +13,14 @@ This article discusses the MessagePack type system.
 
 This article discusses how `msgp` maps Go's type system onto MessagePack, and vice-versa. Topics include numerical overflow, complex numbers, `time.Time`, and type system extensions.
 
+You can also see [Tips and Tricks]https://github.com/tinylib/msgp/wiki/Tips-and-Tricks) for fine tuning your data types.
+
+### See [Preprocessor Directives](https://github.com/tinylib/msgp/wiki/Preprocessor-Directives)
+
+See how to customize the code generation with preprocessor directives.
+
 ### [Using Extensions](http://github.com/tinylib/msgp/wiki/Using-Extensions)
 
 Learn how to implement your own MessagePack types.
 
-### [Tips and Tricks](http://github.com/tinylib/msgp/wiki/Tips-and-Tricks)
-
-Tips and tricks for improving performance and using advanced features.
+Also read this for basic [versioning](https://github.com/tinylib/msgp/wiki/Versioning).
