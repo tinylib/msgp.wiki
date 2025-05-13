@@ -103,6 +103,10 @@ To *write* cross-compatible timestamps in the official format, add the file dire
 
 If you are implementing your own writer, use `(*Writer).WriteTimeExt` or `AppendTimeExt` to add fields in the compatible format.
 
+By adding the `//msgp:timezone utc` to your file, you indicate that decode and unmarshal should be done to UTC time.
+
+Default is `//msgp:timezone local`, which will mark timestamps with local time.
+
 ### `json.Number`
 
 Encoding and decoding of `json.Number` is possible, either as struct members or as interface members.
