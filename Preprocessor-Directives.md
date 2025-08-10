@@ -15,7 +15,7 @@ There are two flavors of directives: global and pass-specific.
 
 Ignore tells the code generator *not* to generate methods for the list of types supplied.
 
-##### Tuple
+#### Tuple
 
 ```go
 //msgp:tuple TypeA
