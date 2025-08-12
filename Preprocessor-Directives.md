@@ -36,6 +36,36 @@ instead of
 ```
 For smaller objects, tuple encoding can yield serious performance improvements.
 
+### VarTuple
+
+```go
+//msgp:vartuple UserApiV2
+
+type UserApiV2 struct {
+    ID    string // ApiV1 field
+    Name  string // ApiV2 field
+}
+```
+
+The `msgp:vartuple` directive tells the generator to generate code as the directive `tuple` does. The difference is that the directive `tuple` generates an array with a strict check of the fields' count; for example, you cannot unmarshal UserApiV2 from msgpack data ["0001"] or msgpack data ["0001", "Bob", "bob@mail.com"]. Whereas the directive `vartuple` generates methods UnmarshalMsg() and DecodeMsg() in a way when msgpack array fields' count may be different from struct fields' count. So if we have for example:
+
+```go
+//msgp:vartuple UserApiV1
+
+type UserApiV1 struct {
+    ID    string // ApiV1 field
+}
+
+//msgp:vartuple UserApiV3
+
+type UserApiV3 struct {
+    ID    string // ApiV1 field
+    Name  string // ApiV2 field
+    Email string // ApiV3 field
+}
+```
+it's possible to use Marshal/Encode UserApiV1/UserApiV2/UserApiV3 and then use Unmarshal/Decode UserApiV1/UserApiV2/UserApiV3 without any error because these structures are backward compatible.
+
 ### Shim
 ```go
 //msgp:shim Enum as:string using:(Enum).String/parseString
