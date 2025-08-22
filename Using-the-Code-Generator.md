@@ -22,7 +22,7 @@ The following flags are supported:
  - `-io` - satisfy the `msgp.Decodable` and `msgp.Encodable` interfaces (default is `true`)
  - `-marshal` - satisfy the `msgp.Marshaler` and `msgp.Unmarshaler` interfaces (default is `true`)
  - `-tests` - generate tests and benchmarks (default is `true`)
- - `-unexported` - also process unexported types (default is `false`)
+ - `-unexported` - also process unexported types and fields (default is `false`)
  - `-v` - verbose diagnostics (default is `false`)
 
 #### Using the Generator with `go generate`
