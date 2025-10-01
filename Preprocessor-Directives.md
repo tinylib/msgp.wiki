@@ -204,3 +204,18 @@ type Heartbeat struct {
 	Message string `json:"message"`
 }
 ```
+
+### Maps
+
+Maps can be specified to allow not only string keys. 
+
+* `//msgp:maps binkeys|shim|autoshim`
+
+Not adding the directive will retain current behaviour where maps without string keys are ignored.
+
+Adding `binkeys` will allow for binary marshaling of map keys. Types are inferred with standard rules. Binary encoding can be shimmed and can return any standard type. See `_generated/map_bin_key.go` for examples.
+
+Adding `shim` will require you to add shims to custom map key types. Shims must be with string type. See `_generated/map_shim_key.go` for examples.
+
+Adding `autoshim` will add automatic shimming to map keys that are `uint, uint8, uint16, uint32, uint64, int, int8, int16, int32, int64, bool, float32, float64, byte` - so these are written as a string. Standard `strconv.Parse/Format` functions are used. Aliased types are not supported, but `msgp:replace MyInt with:int` directive can be used and this will be picked up.
+
