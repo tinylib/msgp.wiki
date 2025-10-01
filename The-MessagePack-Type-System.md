@@ -10,6 +10,8 @@ MessagePack, like JSON, supports two composite types: maps and arrays.
 
 A map of length N is defined as having N pairs of objects of any type, where the first object in each pair is the key, and the second object is the value. Maps are marked by a "header" that denotes the size of map, and takes up between 1 and 5 bytes on the wire. (Although maps with non-`str` keys are a perfectly legal construct in MessagePack, many implementations of the encoding do not support them, as the language-specific behavior of non-string hash maps may be undefined.)
 
+It is possible to modify the default map behaviour by using the [maps](https://github.com/tinylib/msgp/wiki/Preprocessor-Directives#maps) directive. This allows to specify binary keys or conversion to/from string similar to JSON standard library.
+
 ##### Arrays
 
 An array of length N is defined as N sequential objects (of any type). Arrays are prefixed by a header that denotes their size, and takes up between 1 and 5 bytes on the wire.
