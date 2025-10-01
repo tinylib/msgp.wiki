@@ -6,6 +6,12 @@ much like the `gc` compiler directives.
 
 There are two flavors of directives: global and pass-specific.
 
+Alternatively directives can also be specified on the commandline. Here the `//msgp:` can be omitted. For example as a go generate statement...
+
+```go
+//go:generate msgp -d clearomitted -d "timezone utc" -d "maps binkeys"
+```
+
 ## Global Directives
 
 ### Ignore
