@@ -131,7 +131,15 @@ func parseJSONInto[T any](b []byte) T {
 }
 ```
 
-Note there is no error checking on shimmed types.
+By default there is no error checking on shimmed types, but adding `witherr:true` will add an error check to de-serializer. Example:
+
+```go
+//msgp:shim Enum as:string using:(Enum).String/parseStringErr witherr:true
+
+func parseString(s string) (Enum, error) {
+   // ...
+}
+```
 
 ### Replace
 
