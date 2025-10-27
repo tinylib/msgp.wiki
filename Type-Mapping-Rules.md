@@ -140,6 +140,11 @@ When using decoding methods that return `interface{}`, the following types will 
 - `float64` -> `float64`
 - `ext` -> `time.Time`, `complex64`, `complex128`, `msgp.RawExtension`, or a registered extension type
 
+### `atomic`
+
+Fields with `atomic.Int64`, `atomic.Uint64`, `atomic.Int32`, `atomic.Uint32`, `atomic.Bool` types are serialized with appropriate load/store.
+
 ### omitempty
 
 Tagging a field on a struct with `msg:"fieldname,omitempty"` will cause the code generator to emit additional code to check if the field is empty (Go zero value) before writing it.  The behavior of this option generally attempts to emulate that of the [encoding/json](https://golang.org/pkg/encoding/json/) package.  See [[Zero Values; Omitempty and Allownil]] for more information.
+
