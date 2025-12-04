@@ -30,7 +30,7 @@ Note that all the methods that read `int64` values will never return overflow er
 
 When decoding, it is legal to decode a 32-bit float on the wire as a Go `float64`, but the opposite is illegal. This is to avoid the possibility of losing numerical precision.
 
-Using the //msgp:compactfloats` file directive or `msgp.AppendFloat`/`(*Writer).WriteFloat` will store float64 values as float32, if it can be done so without precision loss.
+Using the `//msgp:compactfloats` file directive or `msgp.AppendFloat`/`(*Writer).WriteFloat` will store float64 values as float32, if it can be done so without precision loss.
 
 **Tip: Don't mix-and-match; pick either `float32` or `float64` and use it everywhere.**
 
