@@ -138,6 +138,8 @@ When using decoding methods that return `interface{}`, the following types will 
 - `array` -> `[]interface{}`
 - `float32` -> `float32`
 - `float64` -> `float64`
+- `time.Duration` -> `int64`
+- `json.Number` -> `int64/float64`
 - `ext` -> `time.Time`, `complex64`, `complex128`, `msgp.RawExtension`, or a registered extension type
 
 ### `atomic`
