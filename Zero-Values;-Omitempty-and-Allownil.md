@@ -72,3 +72,18 @@ While omitting may be enough information, it will not reset fields, for instance
 When using allownil the decoder must also be generated with this flag. However, it is safe to add allownil to decoders, and it will be compatible with content generated without allownil.
 
 When encoding omitempty takes precedence over allownil, meaning the field will be omitted completely. It will only have an effect on slices and maps.
+
+# Zerocopy
+
+It is possible to add `zerocopy` to struct []byte fields. 
+
+This will make the UnmarshalMsg extract bytes without copying into a new struct.
+
+Examples:
+```
+type X struct {
+	ZCBytes   []byte `msg:",zerocopy"`
+	ZCBytesAN []byte `msg:",zerocopy,allownil"`
+	ZCBytesOE []byte `msg:",zerocopy,omitempty"`
+}
+```
