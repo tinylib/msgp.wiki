@@ -233,3 +233,6 @@ Adding `shim` will require you to add shims to custom map key types. Shims must 
 
 Adding `autoshim` will add automatic shimming to map keys that are `uint, uint8, uint16, uint32, uint64, int, int8, int16, int32, int64, bool, float32, float64, byte` - so these are written as a string. Standard `strconv.Parse/Format` functions are used. Aliased types are not supported, but `msgp:replace MyInt with:int` directive can be used and this will be picked up.
 
+<!---
+test
+-->
